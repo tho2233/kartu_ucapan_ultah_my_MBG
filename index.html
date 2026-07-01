@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kayla 💌</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    height:100vh; overflow:hidden;
+    background:linear-gradient(135deg,#ffd9e8,#ffc0dd,#ffe4f0);
+    font-family:'Segoe UI', sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  #hearts-bg, #sparkles, #confetti, #heartrain { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:1; }
+  .float-heart {
+    position:absolute; bottom:-50px; color:#ff8fc0; opacity:.7;
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%{ transform:translateY(0) rotate(0deg); opacity:.8; }
+    100%{ transform:translateY(-110vh) rotate(360deg); opacity:0; }
+  }
+  .sparkle {
+    position:absolute; width:6px; height:6px; background:#fff;
+    border-radius:50%; box-shadow:0 0 8px 2px #fff, 0 0 14px 4px #ffb6d9;
+    animation:twinkle 1.8s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100%{opacity:0; transform:scale(.3);} 50%{opacity:1; transform:scale(1);} }
+
+  #envelope-wrap {
+    position:relative; z-index:5; cursor:pointer;
+    transition:transform 1s ease;
+  }
+  #envelope {
+    width:260px; height:170px; position:relative;
+    filter:drop-shadow(0 20px 30px rgba(255,105,180,.4));
+  }
+  .env-body {
+    position:absolute; inset:0; background:rgba(255,255,255,.35);
+    backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.6);
+    border-radius:14px; box-shadow:0 10px 30px rgba(255,140,190,.35);
+  }
+  .env-flap {
+    position:absolute; top:0; left:0; width:100%; height:90px;
+    background:linear-gradient(135deg,#ffb6d9,#ff8fc0);
+    clip-path:polygon(0 0,100% 0,50% 90%);
+    transform-origin:top; border-radius:14px 14px 0 0;
+    transition:transform 1s ease;
+    z-index:3;
+  }
+  .env-front {
+    position:absolute; bottom:0; left:0; width:100%; height:120px;
+    background:linear-gradient(135deg,#fff0f6,#ffe0ee);
+    clip-path:polygon(0 100%,50% 40%,100% 100%);
+    border-radius:0 0 14px 14px; z-index:2;
+  }
+  .env-text {
+    position:absolute; bottom:18px; width:100%; text-align:center;
+    color:#d6336c; font-weight:600; font-size:1.1rem; z-index:4;
+    text-shadow:0 1px 3px rgba(255,255,255,.7);
+  }
+  #card {
+    position:absolute; top:-40px; left:50%; transform:translateX(-50%) scale(.3);
+    width:300px; min-height:380px; background:rgba(255,255,255,.55);
+    backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.7);
+    border-radius:20px; box-shadow:0 25px 50px rgba(255,105,180,.5);
+    padding:30px 24px; opacity:0; z-index:1;
+    transition:transform 1.4s cubic-bezier(.2,.8,.2,1.2), opacity 1s ease, top 1.4s ease;
+  }
+  #card.show {
+    transform:translateX(-50%) translateY(-260px) scale(1);
+    opacity:1; top:-40px; z-index:10;
+  }
+  #card-text {
+    color:#a3255c; font-size:1rem; line-height:1.7; white-space:pre-wrap;
+    min-height:220px;
+  }
+  #big-title {
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(.5);
+    font-size:2rem; color:#d6336c; text-align:center; font-weight:800;
+    text-shadow:0 4px 20px rgba(255,255,255,.9), 0 0 30px #ff9ec7;
+    opacity:0; transition:all 1s ease; z-index:20; width:90%;
+  }
+  #big-title.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  #hug-btn {
+    position:fixed; bottom:8%; left:50%; transform:translateX(-50%) scale(0);
+    padding:14px 30px; border:none; border-radius:40px; cursor:pointer;
+    background:linear-gradient(135deg,#ff8fc0,#ff5fa2); color:#fff;
+    font-size:1rem; font-weight:600; box-shadow:0 10px 25px rgba(255,95,162,.5);
+    transition:transform .6s ease; z-index:20;
+  }
+  #hug-btn.show { transform:translateX(-50%) scale(1); }
+  #hug-btn:active { transform:translateX(-50%) scale(.92); }
+
+  .confetti-piece {
+    position:absolute; width:8px; height:14px; opacity:.9;
+    animation:confettiFall 2.5s ease-in forwards;
+  }
+  @keyframes confettiFall {
+    0%{ transform:translateY(-20px) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(100vh) rotate(720deg); opacity:0; }
+  }
+  .rain-heart {
+    position:absolute; top:-30px; color:#ff5fa2;
+    animation:heartFall linear forwards;
+  }
+  @keyframes heartFall {
+    0%{ transform:translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(110vh) rotate(180deg); opacity:.2; }
+  }
+  .glow-flash {
+    position:fixed; inset:0; background:radial-gradient(circle at center, rgba(255,255,255,.9), transparent 70%);
+    opacity:0; z-index:15; pointer-events:none; transition:opacity 1.2s ease;
+  }
+  .glow-flash.show { opacity:1; }
+</style>
+</head>
+<body>
+
+<div id="hearts-bg"></div>
+<div id="sparkles"></div>
+<div id="confetti"></div>
+<div id="heartrain"></div>
+<div class="glow-flash" id="glowFlash"></div>
+
+<div id="envelope-wrap">
+  <div id="envelope">
+    <div class="env-body"></div>
+    <div class="env-front"></div>
+    <div class="env-flap" id="flap"></div>
+    <div class="env-text">Untuk Kayla 💌</div>
+    <div id="card">
+      <div id="card-text"></div>
+    </div>
+  </div>
+</div>
+
+<div id="big-title">Happy 15th Birthday Kayla ❤️</div>
+<button id="hug-btn">Peluk Virtual 🤍</button>
+
+<script>
+const bg = document.getElementById('hearts-bg');
+const sparkles = document.getElementById('sparkles');
+const confettiWrap = document.getElementById('confetti');
+const rainWrap = document.getElementById('heartrain');
+const envelopeWrap = document.getElementById('envelope-wrap');
+const flap = document.getElementById('flap');
+const card = document.getElementById('card');
+const cardText = document.getElementById('card-text');
+const bigTitle = document.getElementById('big-title');
+const hugBtn = document.getElementById('hug-btn');
+const glowFlash = document.getElementById('glowFlash');
+
+function spawnFloatHeart() {
+  const h = document.createElement('div');
+  h.className = 'float-heart';
+  h.innerHTML = '❤';
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.fontSize = (14 + Math.random() * 20) + 'px';
+  h.style.animationDuration = (6 + Math.random() * 6) + 's';
+  bg.appendChild(h);
+  setTimeout(() => h.remove(), 12000);
+}
+setInterval(spawnFloatHeart, 500);
+
+function spawnSparkle() {
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.top = Math.random() * 100 + 'vh';
+  s.style.animationDuration = (1 + Math.random() * 1.5) + 's';
+  sparkles.appendChild(s);
+  setTimeout(() => s.remove(), 2500);
+}
+setInterval(spawnSparkle, 200);
+
+function spawnConfetti() {
+  const colors = ['#ff8fc0','#ffd166','#ff5fa2','#ffffff','#ffb6d9'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDelay = (Math.random()*.5) + 's';
+    c.style.animationDuration = (2 + Math.random()*1.5) + 's';
+    confettiWrap.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+function spawnHeartRain(count = 40) {
+  for (let i = 0; i < count; i++) {
+    const h = document.createElement('div');
+    h.className = 'rain-heart';
+    h.innerHTML = '❤';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (14 + Math.random()*22) + 'px';
+    h.style.animationDuration = (3 + Math.random()*3) + 's';
+    h.style.animationDelay = (Math.random()*1.5) + 's';
+    rainWrap.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+  }
+}
+
+const message = `Kayla sayang...
+
+Hari ini adalah hari yang sangat istimewa,
+karena gadis manis nan luar biasa sepertimu
+genap berusia 15 tahun.
+
+Semoga di usia baru ini, senyummu selalu
+menghiasi hari-hari, mimpi-mimpimu perlahan
+menjadi nyata, dan hatimu selalu dipenuhi
+kebahagiaan yang tak pernah habis.
+
+Terima kasih telah menjadi cahaya yang
+begitu hangat dalam hidup ini.
+Semoga kamu selalu dicintai,
+selalu dijaga, dan selalu bahagia.
+
+Selamat ulang tahun, Kayla 🌸`;
+
+function typeWriter(text, el, speed, callback) {
+  let i = 0;
+  function type() {
+    if (i < text.length) {
+      el.textContent += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    } else if (callback) {
+      callback();
+    }
+  }
+  type();
+}
+
+let opened = false;
+envelopeWrap.addEventListener('click', () => {
+  if (opened) return;
+  opened = true;
+
+  flap.style.transform = 'rotateX(180deg)';
+  spawnConfetti();
+  glowFlash.classList.add('show');
+  setTimeout(() => glowFlash.classList.remove('show'), 1200);
+
+  setTimeout(() => {
+    card.classList.add('show');
+    envelopeWrap.style.transform = 'scale(1.05)';
+  }, 500);
+
+  setTimeout(() => {
+    typeWriter(message, cardText, 35, () => {
+      spawnHeartRain(50);
+      setTimeout(() => {
+        bigTitle.classList.add('show');
+        hugBtn.classList.add('show');
+      }, 800);
+    });
+  }, 1600);
+});
+
+hugBtn.addEventListener('click', () => {
+  spawnHeartRain(120);
+  glowFlash.classList.add('show');
+  setTimeout(() => glowFlash.classList.remove('show'), 1500);
+  hugBtn.textContent = 'Terima Kasih 🌷';
+  hugBtn.disabled = true;
+
+  // Kartu & judul mulai menghilang, amplop kembali ke posisi semula
+  setTimeout(() => {
+    bigTitle.classList.remove('show');
+    hugBtn.classList.remove('show');
+    card.classList.remove('show');
+    envelopeWrap.style.transform = 'scale(1)';
+  }, 2200);
+
+  // Flap amplop menutup kembali
+  setTimeout(() => {
+    flap.style.transform = 'rotateX(0deg)';
+  }, 3400);
+
+  // Bersihkan teks kartu & efek glow penutup lembut
+  setTimeout(() => {
+    cardText.textContent = '';
+    glowFlash.classList.add('show');
+    setTimeout(() => glowFlash.classList.remove('show'), 1000);
+  }, 3800);
+
+  // Reset agar amplop bisa dibuka lagi jika diklik ulang
+  setTimeout(() => {
+    opened = false;
+    hugBtn.textContent = 'Peluk Virtual 🤍';
+    hugBtn.disabled = false;
+  }, 4600);
+});
+</script>
+</body>
+</html>
